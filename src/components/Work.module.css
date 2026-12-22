@@ -1,0 +1,119 @@
+.work { padding-top: clamp(2rem, 5vw, 6rem) }
+.heading, .filters, .caption, .notes, .mobileEvidence {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--gap);
+}
+.heading { align-items: baseline; flex-wrap: wrap; margin-bottom: 3rem }
+.heading h2 { margin: 0 }
+.filters { flex-wrap: wrap; justify-content: flex-start; row-gap: 0 }
+.filters button, .back { min-height: 44px; font-size: clamp(.94rem, 1.18vw, 1.2rem) }
+.filters button { position: relative; color: var(--muted) }
+.filters button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--fast) var(--ease);
+}
+.filters button[aria-pressed=true], .filters button:active { color: var(--blue) }
+@media (hover: hover) and (pointer: fine) {
+  .filters button:hover { color: var(--blue) }
+}
+.filters button[aria-pressed=true]::after { transform: scaleX(1) }
+.sr { position: absolute; max-width: 85vw; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.chapter { padding: clamp(2rem, 4vw, 5rem) 0 0 }
+.chapter + .chapter { margin-top: var(--section) }
+.caption > div:first-child { flex: 1.1 }
+.caption > div:last-child { flex: 1 }
+.caption h3 { font-size: clamp(2.2rem, 4vw, 4.5rem); margin: .23em 0 0; text-wrap: balance }
+.caption p { max-width: 53ch }
+.caption p + div { column-gap: 1.2rem; font-size: clamp(.94rem, 1.2vw, 1.1rem); margin-top: .5rem }
+.visual, .example, .pipeline { display: block; margin-top: clamp(1.5rem, 3vw, 3.5rem) }
+.visual img { display: block; width: 100%; height: auto; min-width: 0 }
+.visual { overflow: hidden }
+.dual, .pair { display: grid; padding: 5%; align-items: center }
+.dual { grid-template-columns: repeat(10, 1fr); background: var(--tint) }
+.dual img { grid-row: 1; border: 1px solid var(--divider) }
+.dual img:first-child { grid-column: 1 / 7; margin-bottom: 18% }
+.dual img + img { grid-column: 5 / 11; margin-top: 25%; box-shadow: 0 8px 40px color-mix(in srgb, var(--ink) 12%, transparent) }
+.pair { gap: 4%; grid-template-columns: 75% 21%; background: var(--surface) }
+.pair img { border: 1px solid var(--divider) }
+.wide { border: 1px solid var(--divider) }
+.plate { padding-inline: 8%; background: var(--surface) }
+.mobile { margin: 2rem 0 0; max-width: 290px }
+.mobile img { display: block; width: 100%; height: auto; margin-bottom: .5rem }
+.chapter:has(.example) { display: grid; grid-template-columns: 32% 1fr; gap: 5%; align-items: center }
+.chapter:has(.example) .caption { display: grid }
+.chapter .example { margin: 0 }
+.example, .pipeline { padding: clamp(1.25rem, 4vw, 5rem) }
+.example { background: var(--ink); color: var(--paper); display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem }
+.example small { color: var(--divider) }
+.example blockquote { margin: .4em 0 0; font: italic clamp(2rem, 3.3vw, 4rem)/1.05 var(--serif) }
+.example pre { font: 400 clamp(.81rem, 1.1vw, 1.1rem)/1.8 var(--mono); color: var(--tint); white-space: pre-wrap; overflow-wrap: anywhere }
+.pipeline { background: var(--tint) }
+.pipeline ol { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; margin: 2rem 0 0; padding: 0; gap: var(--gap) }
+.pipeline svg { width: 100%; max-height: 160px; fill: none; stroke: var(--blue); stroke-width: 1.4 }
+.pipeline summary { cursor: pointer; font-size: clamp(1.1rem, 2vw, 2rem); letter-spacing: -.04em }
+.pipeline summary::marker { color: var(--blue); font-size: .7em }
+.pipeline small { display: block; letter-spacing: normal }
+.pipeline p { font-size: 1rem; margin-top: .7rem }
+.study { border: none; padding-bottom: var(--section) }
+.back { display: flex; align-items: center; width: fit-content; margin-bottom: 3rem; color: var(--blue) }
+.study h1 { font-size: clamp(2.6rem, 8vw, 9rem); margin-block: .2em; text-wrap: balance }
+.lead { font-size: clamp(1.2rem, 2vw, 2rem); letter-spacing: -.025em; line-height: 1.4 }
+.notes { margin-block: var(--section); align-items: start }
+.notes aside { max-width: 30ch }
+.notes aside p { margin-top: .7rem }
+.notes > div { width: min(62%, 760px) }
+.notes h2 { font-size: clamp(1.6rem, 3vw, 3rem) }
+.notes > div > div + div { border-top: 1px solid var(--divider); margin-top: 2rem; padding-top: 2rem }
+.mobileEvidence { justify-content: flex-start; align-items: start; margin-top: 3rem }
+.mobileEvidence > div { flex: 1; max-width: 42ch; margin-right: auto; align-self: center }
+.mobileEvidence h2 { font-size: clamp(1.6rem, 3vw, 3rem); margin-top: .5em }
+.mobileEvidence img { width: min(31%, 310px); height: auto; border: 1px solid var(--divider) }
+.next { display: block; border-top: 1px solid var(--divider); font-size: clamp(2rem, 4vw, 4.5rem); line-height: 1.2; letter-spacing: -.04em; color: var(--blue) }
+.next small { display: block; margin: 2rem 0 1rem; letter-spacing: normal }
+@media (max-width: 980px) {
+  .chapter:has(.example) { display: block }
+  .chapter .example { margin-top: 2rem }
+  .pipeline ol { grid-template-columns: repeat(2, 1fr) }
+}
+@media (max-width: 767px) {
+  .heading { margin-bottom: 1.25rem }
+  .caption, .notes { flex-direction: column }
+  .notes > div { width: 100%; margin-top: 2rem }
+  .filters { gap: 0 1rem }
+  .filters button { font-size: .9rem }
+  .dual { grid-template-columns: 1fr; gap: 1rem }
+  .dual img:first-child, .dual img + img { grid-area: auto; margin: 0 }
+  .pair { padding: 0; grid-template-columns: 1fr }
+  .chapter .pair .phone { display: none }
+  .study .pair { gap: 1rem; padding-bottom: 1rem }
+  .study .pair .phone { width: 65%; margin: auto }
+  .mobileEvidence { flex-wrap: wrap; justify-content: center }
+  .mobileEvidence > div { flex: 0 0 100%; max-width: none }
+  .mobile { width: 75%; margin: 2rem auto 0 }
+  .plate { padding: 0 }
+  .mobileEvidence img { width: min(68%, 300px) }
+  .mobileEvidence:has(img + img) img { width: 46% }
+  .example { grid-template-columns: minmax(0,1fr) }
+  .pipeline ol { gap: 1.5rem .75rem }
+  .pipeline li { min-width: 0; overflow-wrap: anywhere }
+  .pipeline summary { font-size: 1rem }
+  .study h1, .caption h3 { overflow-wrap: anywhere }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chapters { animation: enter var(--component) var(--ease) }
+  @keyframes enter { from { opacity: .6; transform: translateY(6px) } }
+  .chapter .visual > div { transition: transform var(--component) var(--ease) }
+  @media (hover: hover) and (pointer: fine) {
+    .chapter .visual:hover > div { transform: scale(1.015) }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .filters button::after { transition: none }
+}

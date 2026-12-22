@@ -1,0 +1,77 @@
+.hero {
+  display: grid;
+  grid-template-columns: 56% 44%;
+  align-items: center;
+  border: 0;
+  padding-block: clamp(3rem, 5vw, 6rem);
+  container-type: inline-size;
+}
+.hero > * { grid-column: 1; min-width: 0 }
+.status {
+  font: 400 clamp(.8125rem, 1vw, .9375rem)/1.55 var(--mono);
+  color: var(--muted);
+  display: flex;
+  align-items: baseline;
+  gap: .8em;
+}
+.status::before {
+  content: "";
+  flex: none;
+  width: .66em;
+  height: .66em;
+  background: var(--blue);
+  border-radius: 50%;
+}
+.hero h1 {
+  overflow-wrap: anywhere;
+  font-size: 8.25cqw;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -.054em;
+  word-spacing: .09em;
+  line-height: 1;
+  margin: .38em 0 .32em;
+}
+.hero h1 span { display: block }
+.hero h1 span:nth-child(2) { padding-left: .6em }
+.hero em { color: var(--blue); font: italic 1.12em/.75 var(--serif) }
+.hero .art {
+  grid-column: 2;
+  grid-row: 1 / 5;
+  aspect-ratio: 1;
+  position: relative;
+  pointer-events: none;
+}
+.art img, .art canvas { width: 100%; height: 100%; position: absolute; inset: 0 }
+.art canvas:not([hidden]) + img { visibility: hidden }
+.bio {
+  max-width: 47ch;
+  font-size: clamp(1.1rem, 1.55cqw, 1.5rem);
+  line-height: 1.48;
+  letter-spacing: -.02em;
+}
+.hero a { gap: .65em }
+.hero a span { transition: transform var(--fast) var(--ease) }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero a:first-child:hover span { transform: translateY(3px) }
+  .hero a:last-child:hover span { transform: translate(2px,-2px) }
+}
+@media (max-width: 767px) {
+  .hero { grid-template-columns: 100%; padding-block: 2.25rem }
+  .hero h1 { font-size: 14.35cqw; margin-block: .56em .5em }
+  .hero .art { grid-area: 5 / 1; width: min(88%, 300px); justify-self: center; margin-top: 1rem }
+  .hero a { gap: .35rem; font-size: .9375rem }
+  .hero a:first-child { padding-inline: .85rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 span { animation: rise 650ms var(--ease) backwards }
+  .hero h1 span:nth-child(2) { animation-delay: 60ms }
+  .hero h1 span:nth-child(3) { animation-delay: 120ms }
+  .bio { animation: rise 520ms 170ms var(--ease) backwards }
+  .art { animation: settle 900ms var(--ease) backwards }
+  @keyframes rise { from { transform: translateY(.18em); opacity: .35 } }
+  @keyframes settle { from { transform: rotate(-7deg) scale(.95); opacity: .45 } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero a span { transition: none }
+}

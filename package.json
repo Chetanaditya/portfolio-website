@@ -1,0 +1,34 @@
+{
+  "name": "chetanaditya-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/ribbon.mjs",
+    "prebuild": "node scripts/ribbon.mjs",
+    "dev": "vite",
+    "build": "npm run typecheck && vite build && vite build --ssr src/App.tsx --outDir .ssr && node scripts/render.mjs",
+    "preview": "vite preview",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist-mono": "^5",
+    "@fontsource-variable/manrope": "^5",
+    "@fontsource/instrument-serif": "^5",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10",
+    "@playwright/test": "^1.55",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "axe-core": "^4.14.1",
+    "eslint": "^10",
+    "eslint-plugin-react-hooks": "^7",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8",
+    "vite": "^8"
+  }
+}

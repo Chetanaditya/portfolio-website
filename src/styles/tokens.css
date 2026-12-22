@@ -1,0 +1,26 @@
+:root {
+  --paper: #f7f7f2;
+  --surface: #efefea;
+  --white: #fff;
+  --ink: #171717;
+  --muted: #62625d;
+  --divider: #dcdcd4;
+  --blue: #2454ff;
+  --hover: #173bcb;
+  --tint: #e8edff;
+  --sans: Manrope, Arial, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+  --mono: "Geist Mono", monospace;
+  --heading: clamp(2.5rem, 6vw, 6rem);
+  --body: clamp(1rem, 1.25vw, 1.1875rem);
+  --margin: clamp(1rem, 5vw, 5rem);
+  --gap: clamp(1rem, 2vw, 2rem);
+  --section: clamp(4rem, 8vw, 9rem);
+  --header: 72px;
+  --columns: 12;
+  --fast: 180ms;
+  --component: 360ms;
+  --ease: cubic-bezier(.23, 1, .32, 1);
+}
+@media (max-width: 1023px) { :root { --columns: 8 } }
+@media (max-width: 767px) { :root { --columns: 4; --header: 60px } }
